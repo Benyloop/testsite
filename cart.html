@@ -105,7 +105,40 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
 </div>
+<div style="padding:20px;font-family:sans-serif">
+  <button onclick="setCountry('CA','CAD','Canada')">🇨🇦 Canadá</button>
+  <button onclick="setCountry('US','USD','United States')">🇺🇸 EE. UU.</button>
+  <button onclick="clearCountry()">Borrar cookie</button>
+  <button onclick="pushCart()">Push view_cart</button>
+  <p>Cookie actual: <code id="cur"></code></p>
+</div>
 
+<script>
+  function setCountry(code, cur, name) {
+    document.cookie = 'internationalshippref=preferredcountry=' + code +
+      '&preferredcurrency=' + cur + '&preferredcountryname=' + name +
+      '; path=/; max-age=2592000';
+    location.reload();
+  }
+  function clearCountry() {
+    document.cookie = 'internationalshippref=; path=/; max-age=0';
+    location.reload();
+  }
+  function getCookie() {
+    var m = document.cookie.match(/(?:^|; )internationalshippref=([^;]*)/);
+    return m ? m[1] : '(no existe)';
+  }
+  function pushCart() {
+    var m = getCookie().match(/preferredcurrency=([^&]*)/);
+    window.dataLayer = window.dataLayer || [];
+    dataLayer.push({ ecommerce: null });
+    dataLayer.push({
+      event: 'view_cart',
+      ecommerce: { cart_type: 'shopping bag', currency: m ? m[1] : 'USD', items: [], value: 0 }
+    });
+  }
+  document.getElementById('cur').textContent = getCookie();
+</script>
 </body>
 </html>
 
