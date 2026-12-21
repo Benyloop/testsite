@@ -108,9 +108,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div style="padding:20px;font-family:sans-serif">
   <button onclick="setCountry('CA','CAD','Canada')">🇨🇦 Canadá</button>
   <button onclick="setCountry('US','USD','United States')">🇺🇸 EE. UU.</button>
-  <button onclick="clearCountry()">Borrar cookie</button>
+  <button onclick="clearCountry()">Delete cookie</button>
   <button onclick="pushCart()">Push view_cart</button>
-  <p>Cookie actual: <code id="cur"></code></p>
+  <p>Current Cookie: <code id="cur"></code></p>
 </div>
 
 <script>
@@ -126,7 +126,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   function getCookie() {
     var m = document.cookie.match(/(?:^|; )internationalshippref=([^;]*)/);
-    return m ? m[1] : '(no existe)';
+    return m ? m[1] : '(doesn't exist)';
   }
   function pushCart() {
     var m = getCookie().match(/preferredcurrency=([^&]*)/);
